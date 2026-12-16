@@ -1,16 +1,36 @@
-from contextlib import asynccontextmanager
+import asyncio
+import sqlite3
+from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, HTTPException
 
 from lead_automation.crm import IdentityConflict, capture, database_path, initialize, transaction
 from lead_automation.intake import InstagramPayload, LeadEvent, WebsitePayload
+from lead_automation.workflow import guard_intake, initialize_workflow, run_cycle
+
+
+async def worker(path: str):
+    while True:
+        try:
+            await asyncio.to_thread(run_cycle, path)
+        except sqlite3.Error:
+            # The durable event lease permits another attempt after the database recovers.
+            pass
+        await asyncio.sleep(0.5)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     app.state.database = database_path()
     initialize(app.state.database)
-    yield
+    initialize_workflow(app.state.database)
+    task = asyncio.create_task(worker(app.state.database))
+    try:
+        yield
+    finally:
+        task.cancel()
+        with suppress(asyncio.CancelledError):
+            await task
 
 
 app = FastAPI(title="Lead Automation", lifespan=lifespan)
@@ -25,6 +45,10 @@ def accept(event: LeadEvent) -> dict:
     try:
         with transaction(app.state.database) as db:
             lead_id, replay = capture(db, event)
+            if not replay:
+                guard_intake(db, lead_id, event.message)
+    except sqlite3.Error as exc:
+        raise HTTPException(503, "CRM unavailable; retry this event", headers={"Retry-After": "2"}) from exc
     except IdentityConflict as exc:
         raise HTTPException(409, str(exc)) from exc
     return {"lead_id": lead_id, "replay": replay}
