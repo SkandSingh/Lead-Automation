@@ -72,3 +72,4 @@ requests. Provider errors are surfaced in the report and exit status.
 - [Mini PRD](docs/prd.md)
 - [Evaluation report](evaluation/results/report.md) and [JSON metrics](evaluation/results/metrics.json)
 - [Reflection and AI-use disclosure](docs/reflection.md)
+- [Narrated demo video](demo/lead-automation.mp4) (3:43)
