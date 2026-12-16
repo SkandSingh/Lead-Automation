@@ -3,7 +3,7 @@ import os
 import re
 import time
 from dataclasses import dataclass
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -86,48 +86,57 @@ def qualify(message: str, version: str = "v2", live: bool = False) -> Extraction
     if not live:
         return Extraction(offline_extract(message), "offline-rules", "offline-v1", 1)
 
-    key = os.getenv("OPENAI_API_KEY")
-    model = os.getenv("LEAD_MODEL", "gpt-4.1-mini")
+    key = os.getenv("GEMINI_API_KEY")
+    model = os.getenv("LEAD_MODEL", "gemini-3.5-flash-lite")
     if not key:
         return Extraction(offline_extract(message), model, version, 0, failure="missing_api_key")
 
-    prompt = PROMPTS[version] + "\nSchema: " + json.dumps(Qualification.model_json_schema())
-    messages = [
-        {"role": "system", "content": prompt},
-        {"role": "user", "content": json.dumps({"inquiry": message})},
-    ]
+    if not re.fullmatch(r"[a-z0-9.-]+", model):
+        return Extraction(offline_extract(message), model, version, 0, failure="invalid_model_name")
+    prompt = PROMPTS[version]
+    user_content = {"inquiry": message}
     failure = "unknown"
     input_tokens = output_tokens = 0
     for attempt in range(1, 4):
         request = Request(
-            "https://api.openai.com/v1/chat/completions",
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps({
-                "model": model, "messages": messages,
-                "response_format": {"type": "json_object"},
-                "max_completion_tokens": 500,
+                "systemInstruction": {"parts": [{"text": prompt}]},
+                "contents": [{"role": "user", "parts": [{"text": json.dumps(user_content)}]}],
+                "generationConfig": {
+                    "responseMimeType": "application/json",
+                    "responseJsonSchema": Qualification.model_json_schema(),
+                    "maxOutputTokens": 1024,
+                },
             }).encode(),
-            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+            headers={"x-goog-api-key": key, "Content-Type": "application/json"},
         )
         try:
             with urlopen(request, timeout=10) as response:
                 result = json.load(response)
-            usage = result.get("usage", {})
-            input_tokens += usage.get("prompt_tokens", 0)
-            output_tokens += usage.get("completion_tokens", 0)
-            fields = Qualification.model_validate_json(result["choices"][0]["message"]["content"])
+            usage = result.get("usageMetadata", {})
+            input_tokens += usage.get("promptTokenCount", 0)
+            output_tokens += usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0)
+            parts = result["candidates"][0]["content"]["parts"]
+            text = "".join(part.get("text", "") for part in parts if not part.get("thought"))
+            fields = Qualification.model_validate_json(text)
             for name, value in fields.model_dump().items():
                 if value is not None and (not value.strip() or value.casefold() not in message.casefold()):
                     raise ValueError(f"ungrounded field: {name}")
             return Extraction(fields, model, version, attempt, input_tokens, output_tokens)
         except (ValidationError, ValueError, KeyError, IndexError, TypeError):
             failure = "invalid_or_ungrounded_output"
-            messages[-1] = {
-                "role": "user",
-                "content": json.dumps({
-                    "inquiry": message,
-                    "repair": "Previous output failed validation. Return only schema fields; copy exact spans or use null.",
-                }),
-            }
+            user_content["repair"] = (
+                "Previous output failed validation. Return only schema fields. "
+                "Copy exact spans or use null."
+            )
+        except HTTPError as exc:
+            failure = f"gemini_http_{exc.code}"
+            if exc.code < 500 and exc.code not in {408, 429}:
+                return Extraction(
+                    offline_extract(message), model, version, attempt,
+                    input_tokens, output_tokens, failure,
+                )
         except (URLError, OSError):
             failure = "provider_unavailable"
         if attempt < 3:

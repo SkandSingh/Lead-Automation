@@ -3,9 +3,11 @@ import sqlite3
 from contextlib import asynccontextmanager, suppress
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 
 from lead_automation.crm import IdentityConflict, capture, database_path, initialize, transaction
 from lead_automation.intake import InstagramPayload, LeadEvent, WebsitePayload
+from lead_automation.review import ReviewAction, dashboard, review_action
 from lead_automation.workflow import guard_intake, initialize_workflow, run_cycle
 
 
@@ -62,3 +64,21 @@ def website(payload: WebsitePayload) -> dict:
 @app.post("/webhooks/instagram", status_code=202)
 def instagram(payload: InstagramPayload) -> dict:
     return accept(payload.normalize())
+
+
+@app.get("/", response_class=HTMLResponse)
+def review_dashboard() -> str:
+    with transaction(app.state.database) as db:
+        return dashboard(db)
+
+
+@app.post("/review/{lead_id}")
+def update_review(lead_id: str, action: ReviewAction) -> dict:
+    try:
+        with transaction(app.state.database) as db:
+            review_action(db, lead_id, action)
+    except LookupError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    return {"updated": True}

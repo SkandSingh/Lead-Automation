@@ -54,7 +54,7 @@ TRANSITIONS = {
     "followup_sent": {"qualifying", "closed", "handed_over", "opted_out"},
     "parked": {"qualifying", "closed", "handed_over", "opted_out"},
     "handed_over": {"closed", "opted_out"},
-    "closed": {"opted_out"},
+    "closed": {"handed_over", "opted_out"},
     "opted_out": set(),
 }
 

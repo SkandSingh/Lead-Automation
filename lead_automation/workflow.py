@@ -5,6 +5,7 @@ import sqlite3
 import time
 from dataclasses import asdict
 
+from lead_automation.booking import SCHEMA as BOOKING_SCHEMA, offer_slots, reserve
 from lead_automation.crm import audit, transaction
 from lead_automation.qualification import INJECTION, SENSITIVE, Qualification, qualify
 from lead_automation.scoring import score_lead, transition
@@ -34,7 +35,7 @@ CREATE TABLE IF NOT EXISTS errors (
 
 def initialize_workflow(path: str) -> None:
     with transaction(path) as db:
-        db.executescript(SCHEMA)
+        db.executescript(SCHEMA + BOOKING_SCHEMA)
 
 
 def record_error(db, lead_id, stage, reason, reference=None) -> None:
@@ -105,7 +106,7 @@ def route(db, lead_id: str, fields: Qualification, reachable: bool) -> None:
     if score.confidence < 0.60 or (score.label != "Cold" and not reachable):
         hand_over(db, lead_id, "low_confidence_or_missing_contact")
     elif score.label == "Hot":
-        enqueue(db, lead_id, "booking_offer", "Thanks for your inquiry. Would you like to book a consultation?")
+        enqueue(db, lead_id, "booking_offer", offer_slots(db, lead_id))
         transition(db, lead_id, "booking")
     elif score.label == "Warm":
         topic = "your website project" if re.search(r"web\s*site", fields.need or "", re.I) else "your technology project"
@@ -157,6 +158,14 @@ def process_event(path: str, *, live: bool = False, prompt: str = "v2") -> bool:
             lead = db.execute("SELECT * FROM leads WHERE id=?", (lead_id,)).fetchone()
             if extraction and lead["status"] in {"new", "qualifying", "followup_sent", "parked"}:
                 apply_qualification(db, lead, extraction)
+            elif lead["status"] == "booking":
+                outcome, confirmation = reserve(db, lead_id, event["message"])
+                if confirmation:
+                    if not enqueue(db, lead_id, "booking_confirmation", confirmation):
+                        transition(db, lead_id, "handed_over")
+                        audit(db, lead_id, "handover", reason="booking_confirmation_message_cap")
+                else:
+                    hand_over(db, lead_id, outcome)
             db.execute("UPDATE events SET state='done' WHERE source=? AND event_id=?", key)
     except sqlite3.Error:
         with transaction(path) as db:
@@ -224,7 +233,13 @@ def deliver_simulated(path: str, fail: bool = False) -> None:
         ).fetchall()
         for message in pending:
             lead_id = message["lead_id"]
-            if message["status"] in {"opted_out", "handed_over"}:
+            current = db.execute(
+                "SELECT o.state, l.status FROM outbox o JOIN leads l ON l.id=o.lead_id WHERE o.id=?",
+                (message["id"],),
+            ).fetchone()
+            if current["state"] != "pending":
+                continue
+            if current["status"] in {"opted_out", "handed_over"}:
                 db.execute("UPDATE outbox SET state='cancelled' WHERE id=?", (message["id"],))
                 continue
             if fail:
