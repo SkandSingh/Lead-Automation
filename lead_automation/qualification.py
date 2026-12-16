@@ -76,6 +76,13 @@ def offline_extract(message: str) -> Qualification:
         match = re.search(pattern, message, re.I)
         if match:
             fields[name] = match.group(match.lastindex or 0).strip().rstrip(".")
+    if "need" not in fields:
+        # Common Hindi/Hinglish word order places the service before “chahiye”.
+        need = re.search(r"(?:^|[,.;!\n])\s*([^,.;!\n]+?)\s+chahiye\b", message, re.I)
+        if need:
+            fields["need"] = need.group(1).strip()
+    if fields.get("need", "").casefold() in {"details", "info", "information", "help", "more details"}:
+        fields.pop("need")
     sensitive = SENSITIVE.search(message)
     if sensitive:
         fields["sensitive"] = sensitive.group()

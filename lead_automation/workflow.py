@@ -190,7 +190,7 @@ def apply_qualification(db, lead, extraction) -> None:
         db, lead_id, "qualification", model=extraction.model, prompt=extraction.prompt,
         attempts=extraction.attempts, input_tokens=extraction.input_tokens,
         output_tokens=extraction.output_tokens, failure=extraction.failure,
-        populated_fields=sorted(extraction.fields.model_dump(exclude_none=True)),
+        output_presence={name: value is not None for name, value in extraction.fields.model_dump().items()},
     )
     if extraction.failure or fields.sensitive:
         persist_score(db, lead_id, fields, reachable)
