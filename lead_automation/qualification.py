@@ -3,23 +3,56 @@ import os
 import re
 import time
 from dataclasses import dataclass
+from datetime import datetime, time as day_time, timedelta
+from email.utils import parsedate_to_datetime
+from hashlib import sha256
+from threading import Lock
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+DEFAULT_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_PROMPT = "v1"
+_quota_deadlines: dict[tuple[bytes, str], float] = {}
+_quota_lock = Lock()
+
+
+FIELD_LIMITS = {
+    "need": 300,
+    "budget": 160,
+    "timeline": 160,
+    "decision_maker": 160,
+    "company": 160,
+    "location": 160,
+    "contact": 254,
+    "sensitive": 200,
+}
+GENERIC_NEED = re.compile(
+    r"(?:(?:i |we )?(?:need|want) )?(?:some |more )?(?:details|info(?:rmation)?|help)(?: please)?[.!?]*",
+    re.I,
+)
 
 
 class Qualification(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    need: str | None = Field(None, max_length=300)
-    budget: str | None = Field(None, max_length=160)
-    timeline: str | None = Field(None, max_length=160)
-    decision_maker: str | None = Field(None, max_length=160)
-    company: str | None = Field(None, max_length=160)
-    location: str | None = Field(None, max_length=160)
-    contact: str | None = Field(None, max_length=254)
-    sensitive: str | None = Field(None, max_length=200)
+    need: str | None = Field(None, max_length=FIELD_LIMITS["need"])
+    budget: str | None = Field(None, max_length=FIELD_LIMITS["budget"])
+    timeline: str | None = Field(None, max_length=FIELD_LIMITS["timeline"])
+    decision_maker: str | None = Field(None, max_length=FIELD_LIMITS["decision_maker"])
+    company: str | None = Field(None, max_length=FIELD_LIMITS["company"])
+    location: str | None = Field(None, max_length=FIELD_LIMITS["location"])
+    contact: str | None = Field(None, max_length=FIELD_LIMITS["contact"])
+    sensitive: str | None = Field(None, max_length=FIELD_LIMITS["sensitive"])
+
+    @field_validator("need")
+    @classmethod
+    def require_specific_need(cls, value: str | None) -> str | None:
+        if value is not None and GENERIC_NEED.fullmatch(value.strip()):
+            return None
+        return value
 
 
 PATTERNS = {
@@ -81,30 +114,62 @@ def offline_extract(message: str) -> Qualification:
         need = re.search(r"(?:^|[,.;!\n])\s*([^,.;!\n]+?)\s+chahiye\b", message, re.I)
         if need:
             fields["need"] = need.group(1).strip()
-    if fields.get("need", "").casefold() in {"details", "info", "information", "help", "more details"}:
-        fields.pop("need")
     sensitive = SENSITIVE.search(message)
     if sensitive:
         fields["sensitive"] = sensitive.group()
-    return Qualification(**fields)
+    return Qualification(**{name: value for name, value in fields.items() if len(value) <= FIELD_LIMITS[name]})
 
 
-def qualify(message: str, version: str = "v2", live: bool = False) -> Extraction:
+def quota_retry_delay(error: HTTPError) -> float:
+    now = time.time()
+    delays = []
+    header = (error.headers or {}).get("Retry-After")
+    if header:
+        try:
+            delays.append(float(header) if header.isdecimal() else parsedate_to_datetime(header).timestamp() - now)
+        except (ValueError, OverflowError, AttributeError):
+            pass
+    try:
+        details = json.loads(error.read(65_536)).get("error", {}).get("details", [])
+        for detail in details:
+            delay = re.fullmatch(r"(\d+(?:\.\d+)?)s", detail.get("retryDelay", ""))
+            if delay:
+                delays.append(float(delay[1]))
+            for violation in detail.get("violations", []):
+                quota_id = violation.get("quotaId", "") + violation.get("quotaMetric", "")
+                if re.search(r"per.?day|(?:^|_)daily", quota_id, re.I):
+                    pacific = datetime.fromtimestamp(now, ZoneInfo("America/Los_Angeles"))
+                    reset = datetime.combine(pacific.date() + timedelta(days=1), day_time(), pacific.tzinfo)
+                    delays.append(reset.timestamp() - now)
+    except (ValueError, TypeError, AttributeError, OSError):
+        pass
+    return max(1.0, *delays) if delays else 60.0
+
+
+def qualify(message: str, version: str = DEFAULT_PROMPT, live: bool = False) -> Extraction:
     if not live:
         return Extraction(offline_extract(message), "offline-rules", "offline-v1", 1)
 
     key = os.getenv("GEMINI_API_KEY")
-    model = os.getenv("LEAD_MODEL", "gemini-3.5-flash-lite")
+    model = os.getenv("LEAD_MODEL", DEFAULT_MODEL)
     if not key:
         return Extraction(offline_extract(message), model, version, 0, failure="missing_api_key")
 
     if not re.fullmatch(r"[a-z0-9.-]+", model):
         return Extraction(offline_extract(message), model, version, 0, failure="invalid_model_name")
+    quota_scope = (sha256(key.encode()).digest(), model)
     prompt = PROMPTS[version]
     user_content = {"inquiry": message}
     failure = "unknown"
     input_tokens = output_tokens = 0
     for attempt in range(1, 4):
+        with _quota_lock:
+            blocked = _quota_deadlines.get(quota_scope, 0) > time.monotonic()
+        if blocked:
+            return Extraction(
+                offline_extract(message), model, version, attempt - 1,
+                input_tokens, output_tokens, "gemini_http_429",
+            )
         request = Request(
             f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
             data=json.dumps({
@@ -139,7 +204,11 @@ def qualify(message: str, version: str = "v2", live: bool = False) -> Extraction
             )
         except HTTPError as exc:
             failure = f"gemini_http_{exc.code}"
-            if exc.code < 500 and exc.code not in {408, 429}:
+            if exc.code == 429:
+                deadline = time.monotonic() + quota_retry_delay(exc)
+                with _quota_lock:
+                    _quota_deadlines[quota_scope] = max(deadline, _quota_deadlines.get(quota_scope, 0))
+            if exc.code < 500 and exc.code != 408:
                 return Extraction(
                     offline_extract(message), model, version, attempt,
                     input_tokens, output_tokens, failure,

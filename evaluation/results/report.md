@@ -10,7 +10,7 @@ Latency includes local workflow I/O and any configured inter-request delay. Cost
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | offline | 100.0% | 100.0% | 100.0% | 100.0% | 100.0% | 2.5 | $0.0000 | 0 |
 
-Gemini prompt comparison is pending a Free Tier API key. The offline row measures the rules-based baseline.
+The offline row measures the rules-based baseline. See the [live Gemini prompt comparison](../gemini/report.md) for v1 and v2.
 
 Hot recall is prioritized by allowing a concrete service need to qualify with budget and authority even when timing is missing. Low confidence goes to human review.
 
@@ -34,4 +34,4 @@ The [initial run](../baseline/report.md) missed L29 because the extractor expect
 
 These fixes were made after inspecting this dataset. The rerun measures regression coverage on these fixtures. An independent holdout would estimate generalization.
 
-The two Gemini variants share the same schema, rubric, dataset, and model. V2 is the provisional default because it explicitly addresses evidence, negation, and multilingual wording. A live comparison is required to choose a winner based on measured results.
+The two Gemini variants share the same schema, rubric, dataset, and model. The [live comparison](../gemini/report.md) documents why v1 became the default.

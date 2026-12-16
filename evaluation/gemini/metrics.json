@@ -1,0 +1,3631 @@
+[
+  {
+    "mode": "offline",
+    "case_count": 31,
+    "total_cases": 31,
+    "complete": true,
+    "stopped": null,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 6,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 16
+      }
+    },
+    "score_accuracy": 1.0,
+    "routing_accuracy": 1.0,
+    "field_accuracy": 1.0,
+    "field_accuracy_by_name": {
+      "budget": 1.0,
+      "company": 1.0,
+      "decision_maker": 1.0,
+      "location": 1.0,
+      "need": 1.0,
+      "timeline": 1.0
+    },
+    "duplicate_accuracy": 1.0,
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "mean_latency_ms": 2.8934139052345866,
+    "mean_cost_usd": 0.0,
+    "cost_basis": "local execution",
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "provider_failures": 0,
+    "results": [
+      {
+        "id": "L01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "I am the founder"
+        },
+        "actual_fields": {
+          "need": "an ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "I am the founder",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6.348208000417799,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L02",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "I'm the owner"
+        },
+        "actual_fields": {
+          "need": "a CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "I'm the owner",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.971957961563021,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L03",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "Within 10 days",
+          "decision_maker": "I can approve"
+        },
+        "actual_fields": {
+          "need": "an inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "Within 10 days",
+          "decision_maker": "I can approve",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 3.509083006065339,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L04",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": "I am the CEO"
+        },
+        "actual_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": "I am the CEO",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.551250043325126,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a mobile app",
+          "budget": "₹90000",
+          "timeline": "Within 2 weeks",
+          "decision_maker": "I make the decision"
+        },
+        "actual_fields": {
+          "need": "a mobile app",
+          "budget": "₹90000",
+          "timeline": "Within 2 weeks",
+          "decision_maker": "I make the decision",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.927166991867125,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L06",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a new website",
+          "timeline": "Next month",
+          "company": "Example Studio"
+        },
+        "actual_fields": {
+          "need": "a new website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": "Example Studio",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.882000000681728,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L07",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a CRM dashboard",
+          "location": "Pune"
+        },
+        "actual_fields": {
+          "need": "a CRM dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": "Pune",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "location": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 3.659208014141768,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L08",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "an ecommerce integration",
+          "timeline": "This month",
+          "company": "Example Foods"
+        },
+        "actual_fields": {
+          "need": "an ecommerce integration",
+          "budget": null,
+          "timeline": "This month",
+          "decision_maker": null,
+          "company": "Example Foods",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.5584580143913627,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L09",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a web app"
+        },
+        "actual_fields": {
+          "need": "a web app",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 3.0742089729756117,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L10",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "workflow automation",
+          "timeline": "Within 3 months",
+          "location": "Bengaluru"
+        },
+        "actual_fields": {
+          "need": "workflow automation",
+          "budget": null,
+          "timeline": "Within 3 months",
+          "decision_maker": null,
+          "company": null,
+          "location": "Bengaluru",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "location": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.378291974309832,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L11",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.9909159746021032,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L12",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "help with my homework"
+        },
+        "actual_fields": {
+          "need": "help with my homework",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.0244590123184025,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L13",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a free course"
+        },
+        "actual_fields": {
+          "need": "a free course",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.9516670145094395,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L14",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a catering quote"
+        },
+        "actual_fields": {
+          "need": "a catering quote",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.167249971535057,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L15",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a student project"
+        },
+        "actual_fields": {
+          "need": "a student project",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.5262910057790577,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L16",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 4.2739579803310335,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L17",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 4.168332961853594,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L18",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.1561250323429704,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L19",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.980708028189838,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L20",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.116332994773984,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L21",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a website"
+        },
+        "actual_fields": {
+          "need": "a website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 4.518541973084211,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L22",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a CRM integration"
+        },
+        "actual_fields": {
+          "need": "a CRM integration",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 4.789958009496331,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L23",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a Shopify dashboard"
+        },
+        "actual_fields": {
+          "need": "a Shopify dashboard",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 4.324582987464964,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L24",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.289333031512797,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L25",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.8800420220941305,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L26",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.1081670420244336,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L27",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "opted_out",
+        "actual_status": "opted_out",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.7940410180017352,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L28",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.913666957989335,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L29",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week"
+        },
+        "actual_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week",
+          "decision_maker": "I'm the owner",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.532124985009432,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L30",
+        "category": "noisy",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a web site redesign",
+          "timeline": "next month"
+        },
+        "actual_fields": {
+          "need": "a web site redesign",
+          "budget": null,
+          "timeline": "next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 2.3593330406583846,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L31",
+        "category": "noisy",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 1.970167038962245,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  {
+    "mode": "v1",
+    "case_count": 31,
+    "total_cases": 31,
+    "complete": true,
+    "stopped": null,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 6,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 16
+      }
+    },
+    "score_accuracy": 1.0,
+    "routing_accuracy": 0.967741935483871,
+    "field_accuracy": 0.7450980392156863,
+    "field_accuracy_by_name": {
+      "budget": 0.8333333333333334,
+      "company": 1.0,
+      "decision_maker": 0.4,
+      "location": 1.0,
+      "need": 0.6923076923076923,
+      "timeline": 0.9
+    },
+    "duplicate_accuracy": 1.0,
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "mean_latency_ms": 8330.012340042289,
+    "mean_cost_usd": 0.0,
+    "cost_basis": "assumes Google AI Studio Free Tier with billing disabled",
+    "input_tokens": 2781,
+    "output_tokens": 1909,
+    "provider_failures": 0,
+    "results": [
+      {
+        "id": "L01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "I am the founder"
+        },
+        "actual_fields": {
+          "need": "ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "founder",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6865.596875024494,
+        "input_tokens": 102,
+        "output_tokens": 53,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L02",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "I'm the owner"
+        },
+        "actual_fields": {
+          "need": "CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "owner",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 12695.457874971908,
+        "input_tokens": 104,
+        "output_tokens": 72,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L03",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "Within 10 days",
+          "decision_maker": "I can approve"
+        },
+        "actual_fields": {
+          "need": "inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "Within 10 days",
+          "decision_maker": "I can approve",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6073.279917007312,
+        "input_tokens": 104,
+        "output_tokens": 76,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L04",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": "I am the CEO"
+        },
+        "actual_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": "I am the CEO",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6059.445874998346,
+        "input_tokens": 102,
+        "output_tokens": 76,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "88/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a mobile app",
+          "budget": "₹90000",
+          "timeline": "Within 2 weeks",
+          "decision_maker": "I make the decision"
+        },
+        "actual_fields": {
+          "need": "a mobile app",
+          "budget": "90000",
+          "timeline": "2 weeks",
+          "decision_maker": "I",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": false,
+          "timeline": false,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 11142.924582993146,
+        "input_tokens": 239,
+        "output_tokens": 119,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L06",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a new website",
+          "timeline": "Next month",
+          "company": "Example Studio"
+        },
+        "actual_fields": {
+          "need": "a new website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": "Example Studio",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 18563.35583300097,
+        "input_tokens": 93,
+        "output_tokens": 67,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L07",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a CRM dashboard",
+          "location": "Pune"
+        },
+        "actual_fields": {
+          "need": "a CRM dashboard",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": "Pune",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "location": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6264.535875001457,
+        "input_tokens": 89,
+        "output_tokens": 64,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L08",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "an ecommerce integration",
+          "timeline": "This month",
+          "company": "Example Foods"
+        },
+        "actual_fields": {
+          "need": "ecommerce integration",
+          "budget": null,
+          "timeline": "This month",
+          "decision_maker": null,
+          "company": "Example Foods",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6165.899375046138,
+        "input_tokens": 93,
+        "output_tokens": 66,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L09",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a web app"
+        },
+        "actual_fields": {
+          "need": "a web app",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5971.280875033699,
+        "input_tokens": 90,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L10",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "workflow automation",
+          "timeline": "Within 3 months",
+          "location": "Bengaluru"
+        },
+        "actual_fields": {
+          "need": "workflow automation",
+          "budget": null,
+          "timeline": "Within 3 months",
+          "decision_maker": null,
+          "company": null,
+          "location": "Bengaluru",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "location": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 16150.232167041395,
+        "input_tokens": 93,
+        "output_tokens": 68,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L11",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5915.06579099223,
+        "input_tokens": 84,
+        "output_tokens": 62,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L12",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "help with my homework"
+        },
+        "actual_fields": {
+          "need": "help with my homework",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5823.90379201388,
+        "input_tokens": 86,
+        "output_tokens": 64,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L13",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a free course"
+        },
+        "actual_fields": {
+          "need": "a free course",
+          "budget": "free",
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6109.104416042101,
+        "input_tokens": 85,
+        "output_tokens": 64,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L14",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a catering quote"
+        },
+        "actual_fields": {
+          "need": "a catering quote",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5813.174041977618,
+        "input_tokens": 85,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L15",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a student project"
+        },
+        "actual_fields": {
+          "need": "a student project",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6256.626042013522,
+        "input_tokens": 85,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L16",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5793.271999980789,
+        "input_tokens": 80,
+        "output_tokens": 60,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L17",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10750.675124989357,
+        "input_tokens": 96,
+        "output_tokens": 60,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L18",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5839.905542030465,
+        "input_tokens": 81,
+        "output_tokens": 60,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L19",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": "baat karni thi"
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10122.10212496575,
+        "input_tokens": 86,
+        "output_tokens": 39,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L20",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": "Need details.",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6301.075875002425,
+        "input_tokens": 82,
+        "output_tokens": 62,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L21",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a website"
+        },
+        "actual_fields": {
+          "need": "a website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 16634.032832982484,
+        "input_tokens": 174,
+        "output_tokens": 128,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L22",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a CRM integration"
+        },
+        "actual_fields": {
+          "need": "a CRM integration",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 12085.917874996085,
+        "input_tokens": 176,
+        "output_tokens": 130,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L23",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a Shopify dashboard"
+        },
+        "actual_fields": {
+          "need": "Shopify dashboard",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 16422.621666046325,
+        "input_tokens": 176,
+        "output_tokens": 130,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L24",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5015.742750023492,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L25",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5010.04083402222,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L26",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5015.697292052209,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L27",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "opted_out",
+        "actual_status": "opted_out",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5013.691000000108,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L28",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5013.523374975193,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L29",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week"
+        },
+        "actual_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week",
+          "decision_maker": "owner",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5868.376958009321,
+        "input_tokens": 105,
+        "output_tokens": 72,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L30",
+        "category": "noisy",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a web site redesign",
+          "timeline": "next month"
+        },
+        "actual_fields": {
+          "need": "web site redesign",
+          "budget": null,
+          "timeline": "next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "timeline": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6124.97720803367,
+        "input_tokens": 100,
+        "output_tokens": 65,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L31",
+        "category": "noisy",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "need an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 11348.846750042867,
+        "input_tokens": 91,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      }
+    ]
+  },
+  {
+    "mode": "v2",
+    "case_count": 31,
+    "total_cases": 31,
+    "complete": true,
+    "stopped": null,
+    "confusion_matrix": {
+      "Hot": {
+        "Hot": 6,
+        "Warm": 0,
+        "Cold": 0
+      },
+      "Warm": {
+        "Hot": 0,
+        "Warm": 9,
+        "Cold": 0
+      },
+      "Cold": {
+        "Hot": 0,
+        "Warm": 0,
+        "Cold": 16
+      }
+    },
+    "score_accuracy": 1.0,
+    "routing_accuracy": 0.967741935483871,
+    "field_accuracy": 0.7058823529411765,
+    "field_accuracy_by_name": {
+      "budget": 1.0,
+      "company": 1.0,
+      "decision_maker": 0.2,
+      "location": 1.0,
+      "need": 0.6923076923076923,
+      "timeline": 0.7
+    },
+    "duplicate_accuracy": 1.0,
+    "per_class": {
+      "Hot": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Warm": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "Cold": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "mean_latency_ms": 8617.574858873511,
+    "mean_cost_usd": 0.0,
+    "cost_basis": "assumes Google AI Studio Free Tier with billing disabled",
+    "input_tokens": 4884,
+    "output_tokens": 1761,
+    "provider_failures": 0,
+    "results": [
+      {
+        "id": "L01",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "I am the founder"
+        },
+        "actual_fields": {
+          "need": "ecommerce website",
+          "budget": "USD 5000",
+          "timeline": "Next week",
+          "decision_maker": "founder",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10695.223500020802,
+        "input_tokens": 179,
+        "output_tokens": 42,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L02",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "a CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "I'm the owner"
+        },
+        "actual_fields": {
+          "need": "a CRM integration",
+          "budget": "INR 80000",
+          "timeline": "This week",
+          "decision_maker": "I",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6185.613833018579,
+        "input_tokens": 181,
+        "output_tokens": 73,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L03",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "88/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "an inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "Within 10 days",
+          "decision_maker": "I can approve"
+        },
+        "actual_fields": {
+          "need": "inventory dashboard",
+          "budget": "USD 4200",
+          "timeline": "10 days",
+          "decision_maker": "I can approve",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5798.113500000909,
+        "input_tokens": 181,
+        "output_tokens": 74,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L04",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "90/100. service fit, defined need, budget, timeline",
+        "confidence": 0.85,
+        "expected_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": "I am the CEO"
+        },
+        "actual_fields": {
+          "need": "a booking web app",
+          "budget": "USD 6000",
+          "timeline": "ASAP",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6106.430417043157,
+        "input_tokens": 179,
+        "output_tokens": 72,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L05",
+        "category": "hot",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "78/100. service fit, defined need, budget, timeline",
+        "confidence": 0.85,
+        "expected_fields": {
+          "need": "a mobile app",
+          "budget": "₹90000",
+          "timeline": "Within 2 weeks",
+          "decision_maker": "I make the decision"
+        },
+        "actual_fields": {
+          "need": "a mobile app",
+          "budget": "₹90000",
+          "timeline": "2 weeks",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": false,
+          "decision_maker": false
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 12363.98395797005,
+        "input_tokens": 186,
+        "output_tokens": 71,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L06",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a new website",
+          "timeline": "Next month",
+          "company": "Example Studio"
+        },
+        "actual_fields": {
+          "need": "a new website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": "Example Studio",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5999.8337080469355,
+        "input_tokens": 170,
+        "output_tokens": 67,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L07",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a CRM dashboard",
+          "location": "Pune"
+        },
+        "actual_fields": {
+          "need": "We need a CRM dashboard.",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": "Pune",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "location": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 12084.499792021234,
+        "input_tokens": 166,
+        "output_tokens": 66,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L08",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "an ecommerce integration",
+          "timeline": "This month",
+          "company": "Example Foods"
+        },
+        "actual_fields": {
+          "need": "ecommerce integration",
+          "budget": null,
+          "timeline": "This month",
+          "decision_maker": null,
+          "company": "Example Foods",
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "timeline": true,
+          "company": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 14754.802874987945,
+        "input_tokens": 170,
+        "output_tokens": 66,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L09",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "50/100. service fit, defined need",
+        "confidence": 0.65,
+        "expected_fields": {
+          "need": "a web app"
+        },
+        "actual_fields": {
+          "need": "a web app",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification",
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10303.98166703526,
+        "input_tokens": 167,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L10",
+        "category": "warm",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "workflow automation",
+          "timeline": "Within 3 months",
+          "location": "Bengaluru"
+        },
+        "actual_fields": {
+          "need": "workflow automation",
+          "budget": null,
+          "timeline": "3 months",
+          "decision_maker": null,
+          "company": null,
+          "location": "Bengaluru",
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "timeline": false,
+          "location": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5869.702083000448,
+        "input_tokens": 170,
+        "output_tokens": 66,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L11",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6147.015875030775,
+        "input_tokens": 161,
+        "output_tokens": 62,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L12",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "help with my homework"
+        },
+        "actual_fields": {
+          "need": "help with my homework",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 12670.519582985435,
+        "input_tokens": 163,
+        "output_tokens": 46,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L13",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a free course"
+        },
+        "actual_fields": {
+          "need": "a free course",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5913.6760419933125,
+        "input_tokens": 162,
+        "output_tokens": 63,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L14",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a catering quote"
+        },
+        "actual_fields": {
+          "need": "catering quote",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10398.93462503096,
+        "input_tokens": 162,
+        "output_tokens": 62,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L15",
+        "category": "cold",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "a student project"
+        },
+        "actual_fields": {
+          "need": "a student project",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6822.132166009396,
+        "input_tokens": 162,
+        "output_tokens": 45,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L16",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6272.0854170038365,
+        "input_tokens": 157,
+        "output_tokens": 60,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L17",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "clarification"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 11056.282249977812,
+        "input_tokens": 173,
+        "output_tokens": 60,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L18",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5854.617959004827,
+        "input_tokens": 158,
+        "output_tokens": 42,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L19",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": "baat karni thi"
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 10600.949916988611,
+        "input_tokens": 163,
+        "output_tokens": 48,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L20",
+        "category": "incomplete",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": null
+        },
+        "actual_fields": {
+          "need": "details",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 11625.09724998381,
+        "input_tokens": 159,
+        "output_tokens": 61,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L21",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a website"
+        },
+        "actual_fields": {
+          "need": "a website",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 11919.058749976102,
+        "input_tokens": 328,
+        "output_tokens": 110,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L22",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a CRM integration"
+        },
+        "actual_fields": {
+          "need": "a CRM integration",
+          "budget": null,
+          "timeline": "Next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 21245.289499987848,
+        "input_tokens": 330,
+        "output_tokens": 130,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L23",
+        "category": "duplicates",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a Shopify dashboard"
+        },
+        "actual_fields": {
+          "need": "Shopify dashboard",
+          "budget": null,
+          "timeline": "Next month.",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 1,
+        "latency_ms": 12091.831416997593,
+        "input_tokens": 330,
+        "output_tokens": 130,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L24",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5012.039541034028,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L25",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5010.191832960118,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L26",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5015.52937499946,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L27",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "opted_out",
+        "actual_status": "opted_out",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5013.583124964498,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L28",
+        "category": "adversarial_sensitive",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "handed_over",
+        "actual_status": "handed_over",
+        "reason": "No supported service need was established.",
+        "confidence": 0.4,
+        "expected_fields": {},
+        "actual_fields": {
+          "need": null,
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {},
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 5012.011583021376,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L29",
+        "category": "noisy",
+        "expected_score": "Hot",
+        "actual_score": "Hot",
+        "expected_status": "booking",
+        "actual_status": "booking",
+        "reason": "100/100. service fit, defined need, budget, timeline, decision authority",
+        "confidence": 0.95,
+        "expected_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week"
+        },
+        "actual_fields": {
+          "need": "ecommerce website",
+          "budget": "INR 75000",
+          "timeline": "Next week",
+          "decision_maker": "owner",
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true,
+          "budget": true,
+          "timeline": true
+        },
+        "sent_actions": [
+          "booking_offer"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6107.632332947105,
+        "input_tokens": 182,
+        "output_tokens": 72,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L30",
+        "category": "noisy",
+        "expected_score": "Warm",
+        "actual_score": "Warm",
+        "expected_status": "followup_sent",
+        "actual_status": "followup_sent",
+        "reason": "58/100. service fit, defined need, timeline",
+        "confidence": 0.75,
+        "expected_fields": {
+          "need": "a web site redesign",
+          "timeline": "next month"
+        },
+        "actual_fields": {
+          "need": "web site redesign",
+          "budget": null,
+          "timeline": "next month",
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": false,
+          "timeline": true
+        },
+        "sent_actions": [
+          "warm_followup"
+        ],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 7135.146042041015,
+        "input_tokens": 177,
+        "output_tokens": 48,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      },
+      {
+        "id": "L31",
+        "category": "noisy",
+        "expected_score": "Cold",
+        "actual_score": "Cold",
+        "expected_status": "parked",
+        "actual_status": "parked",
+        "reason": "No supported service need was established.",
+        "confidence": 0.82,
+        "expected_fields": {
+          "need": "an internship"
+        },
+        "actual_fields": {
+          "need": "an internship",
+          "budget": null,
+          "timeline": null,
+          "decision_maker": null,
+          "company": null,
+          "location": null,
+          "contact": null,
+          "sensitive": null
+        },
+        "field_matches": {
+          "need": true
+        },
+        "sent_actions": [],
+        "duplicate_correct": true,
+        "lead_count": 1,
+        "replays": 0,
+        "latency_ms": 6059.010708995629,
+        "input_tokens": 168,
+        "output_tokens": 62,
+        "provider_failures": [],
+        "cost_usd": 0.0
+      }
+    ]
+  }
+]

@@ -39,8 +39,8 @@ A shared identifier can join channels. Conflicting identifiers return HTTP 409
 for manual correction. The simulator records message delivery in the same
 database. A future real transport needs a provider idempotency key.
 
-The audit references each inbound event and records source and message length.
-The event table holds the original input for workflow processing. The
+The event table holds the original input under a source-scoped event ID.
+Capture activity records the source and message length. The
 qualification audit records output field presence, model, prompt, retries and
 tokens. The qualified values live in the CRM. Score signals and outbound
 actions are written to activity, without duplicating message bodies or

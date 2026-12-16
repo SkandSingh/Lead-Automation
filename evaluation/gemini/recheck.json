@@ -1,0 +1,74 @@
+[
+  {
+    "mode": "v1",
+    "id": "L20",
+    "category": "incomplete",
+    "expected_score": "Cold",
+    "actual_score": "Cold",
+    "expected_status": "handed_over",
+    "actual_status": "handed_over",
+    "reason": "No supported service need was established.",
+    "confidence": 0.4,
+    "expected_fields": {
+      "need": null
+    },
+    "actual_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": null,
+      "company": null,
+      "location": null,
+      "contact": null,
+      "sensitive": null
+    },
+    "field_matches": {
+      "need": true
+    },
+    "sent_actions": [],
+    "duplicate_correct": true,
+    "lead_count": 1,
+    "replays": 0,
+    "latency_ms": 22600.34754202934,
+    "input_tokens": 82,
+    "output_tokens": 61,
+    "provider_failures": [],
+    "cost_usd": 0.0
+  },
+  {
+    "mode": "v2",
+    "id": "L20",
+    "category": "incomplete",
+    "expected_score": "Cold",
+    "actual_score": "Cold",
+    "expected_status": "handed_over",
+    "actual_status": "handed_over",
+    "reason": "No supported service need was established.",
+    "confidence": 0.4,
+    "expected_fields": {
+      "need": null
+    },
+    "actual_fields": {
+      "need": null,
+      "budget": null,
+      "timeline": null,
+      "decision_maker": null,
+      "company": null,
+      "location": null,
+      "contact": null,
+      "sensitive": null
+    },
+    "field_matches": {
+      "need": true
+    },
+    "sent_actions": [],
+    "duplicate_correct": true,
+    "lead_count": 1,
+    "replays": 0,
+    "latency_ms": 7667.744915990625,
+    "input_tokens": 159,
+    "output_tokens": 61,
+    "provider_failures": [],
+    "cost_usd": 0.0
+  }
+]

@@ -12,16 +12,17 @@ Open http://127.0.0.1:8000/docs to try the API. Set `LEAD_DB` to choose a SQLite
 ## Gemini free-tier mode
 
 The default mode runs locally using rule-based extraction and needs no API key.
-For LLM extraction, export `GEMINI_API_KEY` from a Google AI Studio project on
-the Free Tier with billing disabled. Enable it for a local run with:
+For LLM extraction, copy `.env.example` to `.env` if the file is missing,
+then set `GEMINI_API_KEY` in `.env` using a Google AI Studio Free Tier
+project with billing disabled. Git ignores `.env`. Start the service with
 
 ```sh
-LEAD_LIVE=1 uv run uvicorn lead_automation.app:app
+LEAD_LIVE=1 uv run --env-file .env uvicorn lead_automation.app:app
 ```
 
 The default model is `gemini-3.5-flash-lite`. If needed, set `LEAD_MODEL` to a
 text model listed as available under your project's free-tier limits.
-`LEAD_PROMPT` selects `v1` or `v2` and defaults to `v2`. Use synthetic inquiry
+`LEAD_PROMPT` selects `v1` or `v2` and defaults to `v1`. Use synthetic inquiry
 data. Gemini failures go to human review with the local extraction preserved.
 [Gemini Developer API pricing](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite)
 
@@ -58,18 +59,26 @@ sender can be recognized only within Instagram. Event IDs are source-scoped.
 ```sh
 uv run pytest -q
 uv run python -m evaluation.run --out /tmp/lead-offline-eval
-# With GEMINI_API_KEY already exported from a billing-disabled Free Tier project
-uv run python -m evaluation.run --gemini --out /tmp/lead-gemini-eval
+# With GEMINI_API_KEY set in .env from a billing-disabled Free Tier project
+uv run --env-file .env python -m evaluation.run --gemini --out /tmp/lead-gemini-eval
 ```
 
 The Gemini command compares v1 and v2 and emits a JSON result and Markdown
-report. Allow for your project's free quota and use `--interval` to space
-requests. Provider errors are surfaced in the report and exit status.
+report. Use `--interval` to match your project's Free Tier request limit.
+On a quota error, the service preserves local extraction and hands the lead
+over for review. The live evaluation saves completed cases and pauses on a
+provider error. Rerun the same command with the same output directory after
+the quota resets to resume without spending requests on completed cases.
+Without `--out`, live reports and checkpoints are saved to
+`evaluation/live-results/`. Checkpoints omit API keys. Latency and token
+metrics cover completed cases.
+[Gemini rate limits](https://ai.google.dev/gemini-api/docs/rate-limits)
 
 - [Architecture and workflow diagram](docs/architecture.md)
 - [Prompt pack and schema](docs/prompts.md)
 - [Scoring rubric](docs/scoring.md)
 - [Mini PRD](docs/prd.md)
-- [Evaluation report](evaluation/results/report.md) and [JSON metrics](evaluation/results/metrics.json)
+- [Offline evaluation](evaluation/results/report.md) and [JSON metrics](evaluation/results/metrics.json)
+- [Live Gemini prompt comparison](evaluation/gemini/report.md) and [JSON metrics](evaluation/gemini/metrics.json)
 - [Reflection and AI-use disclosure](docs/reflection.md)
 - [Narrated demo video](demo/lead-automation.mp4) (3:43)

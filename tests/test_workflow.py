@@ -121,9 +121,92 @@ def test_gemini_repair_and_quota_fallback(monkeypatch):
         request = provider.call_args.args[0]
         assert "generateContent" in request.full_url
         assert "repair" in json.loads(json.loads(request.data)["contents"][0]["parts"][0]["text"])
-    with patch("lead_automation.qualification.time.sleep"), patch(
+    with patch("lead_automation.qualification.time.sleep") as sleep, patch(
         "lead_automation.qualification.urlopen",
-        side_effect=HTTPError("https://example.com", 429, "Quota", {}, None),
-    ):
+        side_effect=HTTPError("https://example.com", 429, "Quota", {"Retry-After": "30"}, io.BytesIO(b"{}")),
+    ) as provider:
         result = qualify("Need a website.", live=True)
-        assert (result.failure, result.attempts, result.fields.need) == ("gemini_http_429", 3, "a website")
+        assert (result.failure, result.attempts, result.fields.need) == ("gemini_http_429", 1, "a website")
+        assert qualify("Need another website.", live=True).attempts == 0
+        assert provider.call_count == 1
+        sleep.assert_not_called()
+
+
+def test_repeated_hot_inquiry_preserves_booking_offer(path):
+    message = "Need an ecommerce website. Budget is USD 5000. Next week."
+    lead, _ = submit(path, website("w1", message))
+    repeated = InstagramPayload(
+        event_id="i1", sender_id="synthetic", text=message,
+        contact={"email": "test@example.com"},
+    )
+    assert submit(path, repeated) == (lead, False)
+    assert process_event(path) and process_event(path)
+    deliver_simulated(path)
+
+    with transaction(path) as db:
+        assert db.execute("SELECT status FROM leads").fetchone()[0] == "booking"
+        assert [tuple(row) for row in db.execute("SELECT kind,state FROM outbox")] == [
+            ("booking_offer", "sent"),
+        ]
+
+    submit(path, website("w2", "BOOK 1"))
+    assert process_event(path)
+    deliver_simulated(path)
+    with transaction(path) as db:
+        assert db.execute("SELECT COUNT(*) FROM bookings").fetchone()[0] == 1
+        assert db.execute("SELECT status FROM leads").fetchone()[0] == "closed"
+
+
+def test_oversized_free_text_fields_do_not_break_qualification(path):
+    message = "Need a website. Next month. Contact " + "a" * 254 + "@example.com."
+    lead, _ = submit(path, website("w1", message))
+    assert process_event(path)
+    deliver_simulated(path)
+
+    with transaction(path) as db:
+        row = db.execute("SELECT score,status,qualification FROM leads WHERE id=?", (lead,)).fetchone()
+        assert (row["score"], row["status"]) == ("Warm", "followup_sent")
+        assert json.loads(row["qualification"])["contact"] is None
+
+
+def test_crm_processing_failure_retries_then_enters_error_queue(path, monkeypatch):
+    from sqlite3 import OperationalError
+
+    def failed_write(*args):
+        raise OperationalError("simulated CRM write failure")
+
+    monkeypatch.setattr("lead_automation.workflow.apply_qualification", failed_write)
+    lead, _ = submit(path, website("w1", "Need a website. Next month."))
+    for attempt in range(1, 4):
+        assert process_event(path)
+        with transaction(path) as db:
+            event = db.execute("SELECT state,attempts FROM events WHERE lead_id=?", (lead,)).fetchone()
+            assert (event["state"], event["attempts"]) == ("pending" if attempt < 3 else "failed", attempt)
+            db.execute("UPDATE events SET available_at=0 WHERE lead_id=?", (lead,))
+    assert not process_event(path)
+    with transaction(path) as db:
+        errors = db.execute("SELECT stage,reason FROM errors WHERE lead_id=?", (lead,)).fetchall()
+        assert [tuple(error) for error in errors] == [("workflow", "database_write_failed")]
+        assert db.execute("SELECT COUNT(*) FROM outbox").fetchone()[0] == 0
+
+
+def test_opt_out_cancels_pending_booking_offer(path):
+    lead, _ = submit(path, website("w1", "Need an ecommerce website. Budget is USD 5000. Next week."))
+    assert process_event(path)
+    submit(path, website("w2", "Unsubscribe"))
+    deliver_simulated(path)
+    with transaction(path) as db:
+        assert db.execute("SELECT status FROM leads WHERE id=?", (lead,)).fetchone()[0] == "opted_out"
+        assert db.execute("SELECT state FROM outbox WHERE lead_id=?", (lead,)).fetchone()[0] == "cancelled"
+
+
+def test_generic_gemini_need_goes_to_human_review(path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "synthetic-ambiguous-test-key")
+    lead, _ = submit(path, website("w1", "Need details.", email=None))
+    response = {"candidates": [{"content": {"parts": [{"text": '{"need":"Need details."}'}]}}]}
+    with patch("lead_automation.qualification.urlopen", return_value=io.BytesIO(json.dumps(response).encode())):
+        assert process_event(path, live=True)
+    with transaction(path) as db:
+        row = db.execute("SELECT status,qualification FROM leads WHERE id=?", (lead,)).fetchone()
+        assert row["status"] == "handed_over"
+        assert json.loads(row["qualification"])["need"] is None

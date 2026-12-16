@@ -7,7 +7,7 @@ from dataclasses import asdict
 
 from lead_automation.booking import SCHEMA as BOOKING_SCHEMA, offer_slots, reserve
 from lead_automation.crm import audit, transaction
-from lead_automation.qualification import INJECTION, SENSITIVE, Qualification, qualify
+from lead_automation.qualification import DEFAULT_PROMPT, INJECTION, SENSITIVE, Qualification, qualify
 from lead_automation.scoring import score_lead, transition
 
 MAX_MESSAGES = 3
@@ -137,7 +137,7 @@ def claim_event(path: str):
         return event
 
 
-def process_event(path: str, *, live: bool = False, prompt: str = "v2") -> bool:
+def process_event(path: str, *, live: bool = False, prompt: str = DEFAULT_PROMPT) -> bool:
     event = claim_event(path)
     if event is None:
         return False
@@ -164,6 +164,11 @@ def process_event(path: str, *, live: bool = False, prompt: str = "v2") -> bool:
                     if not enqueue(db, lead_id, "booking_confirmation", confirmation):
                         transition(db, lead_id, "handed_over")
                         audit(db, lead_id, "handover", reason="booking_confirmation_message_cap")
+                elif outcome == "unrecognized_slot_reply" and db.execute(
+                    "SELECT 1 FROM events WHERE lead_id=? AND message=? AND state='done'",
+                    (lead_id, event["message"]),
+                ).fetchone():
+                    audit(db, lead_id, "repeated_inquiry_ignored", source=event["source"])
                 else:
                     hand_over(db, lead_id, outcome)
             db.execute("UPDATE events SET state='done' WHERE source=? AND event_id=?", key)
@@ -258,7 +263,7 @@ def deliver_simulated(path: str, fail: bool = False) -> None:
 
 def run_cycle(path: str) -> None:
     for _ in range(20):
-        if not process_event(path, live=os.getenv("LEAD_LIVE") == "1", prompt=os.getenv("LEAD_PROMPT", "v2")):
+        if not process_event(path, live=os.getenv("LEAD_LIVE") == "1", prompt=os.getenv("LEAD_PROMPT", DEFAULT_PROMPT)):
             break
     expire_clarifications(path)
     deliver_simulated(path)

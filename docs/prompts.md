@@ -12,6 +12,10 @@ again in the service.
 | Repair | On malformed output or an ungrounded value, repeat the original request with a validation correction. The total attempt budget is three. |
 | Offline v1 | Local pattern-based extraction used for free, repeatable execution. |
 
+The measured comparison selected v1 as the default. Both prompts reached
+the same hot recall and routing accuracy, and v1 produced more exact field
+matches. [Live comparison](../evaluation/gemini/report.md)
+
 The schema covers need, budget, timeline, decision-maker, company, location,
 contact, and sensitive evidence. Each is nullable, length bounded, and checked
 for verbatim support when Gemini is enabled. Unexpected keys are rejected.
