@@ -2,6 +2,8 @@
 
 A local workflow for synthetic technology-services inquiries.
 
+[Open the live walkthrough](https://lead-automation-demo.onrender.com/)
+
 ```sh
 uv sync
 uv run uvicorn lead_automation.app:app
@@ -22,6 +24,27 @@ CRM, outgoing messages, and evaluation results.
 The Blueprint uses local qualification and simulated delivery. Render Free
 spins down after inactivity, and the demo's SQLite records can reset on
 sleep, restart, or redeployment.
+
+## Architecture and assumptions
+
+FastAPI and Pydantic validate website and Instagram-style webhooks. SQLite
+keeps the CRM, event queue, and message outbox in one database so lead
+updates and outbound actions can commit together. Gemini extracts facts when
+enabled. Application code applies the scoring rubric, enforces opt-out, and
+chooses the next action. [Workflow diagram](docs/architecture.md)
+
+- A lead is Hot at 75 points or higher when the service fits and there is a
+  stated budget or urgent timeline. Service fit and scope carry the most
+  weight to prioritize actionable consultations. Confidence below 0.60 goes
+  to human review. [Scoring rubric](docs/scoring.md)
+- The workflow asks up to two questions in one clarification message and
+  waits 24 hours. If there is no reply, it uses the evidence already supplied
+  and routes uncertain cases to review. The cap is three automated messages
+  per lead.
+- The demo uses synthetic enquiries, logged messages, and simulated Google
+  Meet reservations so reviewers can try the workflow without channel or
+  calendar credentials. Cross-channel matching requires a shared email or
+  phone number. A source-scoped event ID identifies a webhook replay.
 
 ## Gemini free-tier mode
 
@@ -69,13 +92,13 @@ returns the original lead ID and `replay: true`. A transient CRM write failure
 returns 503 with `Retry-After`. Replay the same event ID after recovery.
 
 Use synthetic data on the public demo. Local development uses the default
-loopback bind. SQLite is
-the CRM, and messages and bookings are simulated. The message cap is three
-per lead. Repeat submissions from both sources merge on normalized e-mail
-or international phone number. Without a shared identifier, an Instagram
-sender can be recognized only within Instagram. Event IDs are source-scoped.
+loopback bind.
 
 ## Verification and submission
+
+The Render build uses `uv sync --locked --no-dev`. The test suite passed
+before deployment, and all 12 tests passed again from a fresh public GitHub
+checkout. The offline evaluation also completed from that checkout.
 
 ```sh
 uv run pytest -q
