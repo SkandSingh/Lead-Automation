@@ -125,4 +125,5 @@ metrics cover completed cases.
 - [Offline evaluation](evaluation/results/report.md) and [JSON metrics](evaluation/results/metrics.json)
 - [Live Gemini prompt comparison](evaluation/gemini/report.md) and [JSON metrics](evaluation/gemini/metrics.json)
 - [Reflection and AI-use disclosure](docs/reflection.md)
-- [Narrated demo video](demo/lead-automation.mp4) (3:43)
+- [Final narrated demo video](demo/lead-automation.mp4) (3:01). The recording
+  walks through a Hot lead, a Warm lead, a Cold lead, and an adversarial case.
