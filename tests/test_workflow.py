@@ -106,24 +106,19 @@ def test_injection_review_api(monkeypatch, path):
         assert "closed" in api.get("/").text
 
 
-def test_hosted_demo_requires_password(monkeypatch, path):
+def test_hosted_demo_is_accessible_without_sign_in(monkeypatch, path):
     monkeypatch.setenv("LEAD_DB", path)
-    monkeypatch.setenv("LEAD_DEMO_PASSWORD", "test-demo-password")
+    monkeypatch.setenv("LEAD_LIVE", "0")
+    monkeypatch.setenv("LEAD_DEMO_PASSWORD", "old-deployment-setting")
     with TestClient(app) as api:
         assert api.get("/health").json() == {"status": "ok"}
         for route in ("/", "/docs", "/openapi.json"):
             response = api.get(route)
-            assert response.status_code == 401
-            assert response.headers["www-authenticate"].startswith("Basic")
+            assert response.status_code == 200
+            assert "www-authenticate" not in response.headers
 
         payload = website("w1", "I need a new website.").model_dump()
-        assert api.post("/webhooks/website", json=payload).status_code == 401
-        assert api.get("/", headers={"Authorization": "Basic !!!"}).status_code == 401
-        assert api.get("/", auth=("demo", "incorrect")).status_code == 401
-        assert api.get("/", auth=("demo", "test-demo-password")).status_code == 200
-        assert api.post(
-            "/webhooks/website", json=payload, auth=("demo", "test-demo-password"),
-        ).status_code == 202
+        assert api.post("/webhooks/website", json=payload).status_code == 202
 
 
 def test_gemini_repair_and_quota_fallback(monkeypatch):
