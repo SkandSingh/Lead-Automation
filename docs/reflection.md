@@ -21,6 +21,6 @@ identities, then use real messaging and calendar adapters with provider
 idempotency and explicit consent. I'd add separate product metrics for reviewed
 false negatives and consultation conversion before changing scoring thresholds.
 
-Codex assisted with architecture, implementation, tests, evaluation fixtures
-and reporting, documentation, and demo production. The scoring, matching,
-privacy, and retry choices are documented for walkthrough discussion.
+An AI coding assistant supported architecture, implementation, testing,
+evaluation, documentation, and demo production. The scoring, matching,
+privacy, and retry choices are documented for the walkthrough.
