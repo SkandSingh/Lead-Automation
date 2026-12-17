@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: lead-automation-demo
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: uv sync --locked --no-dev
+    startCommand: .venv/bin/uvicorn lead_automation.app:app --host 0.0.0.0 --port "$PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: LEAD_LIVE
+        value: "0"
+      - key: LEAD_DEMO_PASSWORD
+        generateValue: true

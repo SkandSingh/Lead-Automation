@@ -9,6 +9,19 @@ uv run uvicorn lead_automation.app:app
 
 Open http://127.0.0.1:8000/docs to try the API. Set `LEAD_DB` to choose a SQLite path.
 
+## Deploy the demo on Render Free
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FSkandSingh%2FLead-Automation)
+
+Create one **Free** web service using the Blueprint. After the deploy goes
+live, open its URL and sign in as `demo` with the generated
+`LEAD_DEMO_PASSWORD` from the service's **Environment** page. Visit `/docs`
+to submit the synthetic webhook examples below and `/` to see their results.
+
+The Blueprint uses local qualification and simulated delivery. Render Free
+spins down after inactivity, and the demo's SQLite records can reset on
+sleep, restart, or redeployment.
+
 ## Gemini free-tier mode
 
 The default mode runs locally using rule-based extraction and needs no API key.
@@ -47,8 +60,8 @@ HTTP 202 means the event is persisted for asynchronous processing. A replay
 returns the original lead ID and `replay: true`. A transient CRM write failure
 returns 503 with `Retry-After`. Replay the same event ID after recovery.
 
-The app is intended for local use with synthetic data. Keep the default
-loopback bind. The local review dashboard has no authentication. SQLite is
+Use synthetic data. Local development uses the default loopback bind.
+`LEAD_DEMO_PASSWORD` protects the hosted dashboard and API. SQLite is
 the CRM, and messages and bookings are simulated. The message cap is three
 per lead. Repeat submissions from both sources merge on normalized e-mail
 or international phone number. Without a shared identifier, an Instagram
