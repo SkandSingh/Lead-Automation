@@ -13,18 +13,6 @@ Open [the walkthrough](http://127.0.0.1:8000/) to run the four sample cases
 or [the API docs](http://127.0.0.1:8000/docs) to submit a custom payload.
 Set `LEAD_DB` to choose a SQLite path.
 
-## Deploy the demo on Render Free
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FSkandSingh%2FLead-Automation)
-
-Create one **Free** web service using the Blueprint. The live URL opens
-the interactive walkthrough from the video, with the webhook simulator,
-CRM, outgoing messages, and evaluation results.
-
-The Blueprint uses local qualification and simulated delivery. Render Free
-spins down after inactivity, and the demo's SQLite records can reset on
-sleep, restart, or redeployment.
-
 ## Architecture and assumptions
 
 FastAPI and Pydantic validate website and Instagram-style webhooks. SQLite
