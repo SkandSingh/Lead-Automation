@@ -63,6 +63,12 @@ section{background:white;border:1px solid #dce2eb;border-radius:12px;padding:1.2
 table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:.7rem;border-bottom:1px solid #e2e8f0}
 button{background:#1749a3;color:white;border:0;border-radius:5px;padding:.5rem .8rem;cursor:pointer}
 input{padding:.45rem;border:1px solid #a3aec0;border-radius:4px}
+@media(max-width:1050px){
+  main{margin:1rem auto;padding:0 .8rem}h1{font-size:1.75rem}section{padding:.75rem;margin:.8rem 0}
+  table{table-layout:fixed;min-width:585px}td,th{padding:.5rem .38rem;font-size:13px}
+  td{overflow-wrap:anywhere}th:nth-child(6){width:22%}th:nth-child(7){width:16%}
+  th:nth-child(8){width:11%}button{padding:.43rem .45rem}
+}
 </style><main><h1>Lead Automation</h1>
 <label>Reviewer name <input id="reviewer" maxlength="80"></label>
 <p id="feedback" role="status"></p>
@@ -72,9 +78,12 @@ input{padding:.45rem;border:1px solid #a3aec0;border-radius:4px}
     ) + """</tbody></table></section><section><h2>Error queue</h2><ul>""" + (
         error_rows or "<li>No queued errors.</li>"
     ) + """</ul></section></main><script>
+const reviewer = document.querySelector("#reviewer");
+const reviewerKey = "lead-automation-reviewer";
+try { reviewer.value = sessionStorage.getItem(reviewerKey) || ""; } catch {}
 document.querySelectorAll("button[data-id]").forEach(button => button.addEventListener("click", async () => {
   const status = document.querySelector("#feedback");
-  const owner = document.querySelector("#reviewer").value.trim();
+  const owner = reviewer.value.trim();
   if (!owner) { status.textContent = "Enter a reviewer name."; return; }
   button.disabled = true;
   try {
@@ -85,7 +94,10 @@ document.querySelectorAll("button[data-id]").forEach(button => button.addEventLi
     if (!response.ok) {
       const result = await response.json();
       status.textContent = typeof result.detail === "string" ? result.detail : "Review action failed.";
-    } else { location.reload(); }
+    } else {
+      try { sessionStorage.setItem(reviewerKey, owner); } catch {}
+      location.reload();
+    }
   } catch { status.textContent = "Could not reach the service."; }
   finally { button.disabled = false; }
 }));

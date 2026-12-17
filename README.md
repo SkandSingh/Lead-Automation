@@ -7,15 +7,17 @@ uv sync
 uv run uvicorn lead_automation.app:app
 ```
 
-Open http://127.0.0.1:8000/docs to try the API. Set `LEAD_DB` to choose a SQLite path.
+Open [the walkthrough](http://127.0.0.1:8000/) to run the four sample cases
+or [the API docs](http://127.0.0.1:8000/docs) to submit a custom payload.
+Set `LEAD_DB` to choose a SQLite path.
 
 ## Deploy the demo on Render Free
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2FSkandSingh%2FLead-Automation)
 
-Create one **Free** web service using the Blueprint. Open the live URL to
-view the public dashboard. Visit `/docs` to submit the synthetic webhook
-examples below and `/` to see their results.
+Create one **Free** web service using the Blueprint. The live URL opens
+the interactive walkthrough from the video, with the webhook simulator,
+CRM, outgoing messages, and evaluation results.
 
 The Blueprint uses local qualification and simulated delivery. Render Free
 spins down after inactivity, and the demo's SQLite records can reset on
@@ -40,16 +42,23 @@ data. Gemini failures go to human review with the local extraction preserved.
 
 ## Try the workflow
 
-1. Start the server and open the [local CRM](http://127.0.0.1:8000/).
-2. In [API docs](http://127.0.0.1:8000/docs), post to `/webhooks/website`:
+1. Open the walkthrough and click **Hot inquiry**, then **Send webhook**.
+   The result shows the booking offer. Click **Prepare BOOK 1**, then
+   **Send webhook** again to reserve a simulated consultation. Use
+   **Replay last event** to check duplicate handling.
+2. Submit the **Warm inquiry**, **Cold inquiry**, and **Adversarial** samples
+   in the same simulator. The selected lead panel shows each outcome.
+3. Open **CRM dashboard**, enter a reviewer name, and claim and resolve the
+   adversarial lead. Open **Evaluation** to see the measured results.
+
+To send a payload manually, use [the API docs](http://127.0.0.1:8000/docs)
+and post to `/webhooks/website`:
 
    ```json
    {"submission_id":"demo-1","email":"sam@example.com","message":"I need an ecommerce website. Budget is USD 5000. Next week. I am the founder."}
    ```
 
-3. Reload the CRM after the worker runs. Send `BOOK 1` with the same email
-   and a fresh submission ID to complete the simulated booking.
-4. Post an Instagram-style inquiry to `/webhooks/instagram`:
+Post an Instagram-style inquiry to `/webhooks/instagram`:
 
    ```json
    {"event_id":"ig-1","sender_id":"synthetic-user","text":"I need a CRM dashboard. Next month.","contact":{"email":"alex@example.com"}}
